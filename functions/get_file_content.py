@@ -1,5 +1,22 @@
 import os
 from config import MAX_CHARS
+from google.genai import types
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Reads the contents of a file and returns a string of the file contents, with a max character count of 10,000",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        required=["file_path"],
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The file path to the file, relative to the working directory (default is the working directory itself)",
+                
+            )
+        }
+    )
+)
 
 def get_file_content(working_directory, file_path):
     try:
